@@ -1,0 +1,126 @@
+:root {
+  --color-background: #10232D;
+  --color-surface: #183944;
+  --color-border: #285B63;
+  --color-primary: #42A99B;
+  --color-primary-hover: #A8D5CC;
+  --color-text: #E5EEEA;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: Arial, sans-serif;
+}
+
+.container,
+.message-container {
+  width: min(90%, 600px);
+  margin: 60px auto;
+  padding: 32px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+form {
+  margin-bottom: 20px;
+}
+
+textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+button,
+.logout-button,
+.message-button,
+.view-messages-button,
+.back-button {
+  display: inline-block;
+  padding: 12px 20px;
+  background-color: var(--color-primary);
+  color: var(--color-background);
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button:hover,
+.logout-button:hover,
+.message-button:hover,
+.view-messages-button:hover,
+.back-button:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-2px);
+}
+
+.message {
+  margin-bottom: 16px;
+  padding: 20px;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: 10px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.success-message {
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  background-color: rgba(66, 169, 155, 0.12);
+  color: var(--color-primary-hover);
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .container,
+  .message-container {
+    margin: 24px auto;
+    padding: 22px;
+  }
+
+  button,
+  .logout-button,
+  .message-button,
+  .view-messages-button,
+  .back-button {
+    width: 100%;
+  }
+
+  textarea {
+    min-height: 120px;
+  }
+}
