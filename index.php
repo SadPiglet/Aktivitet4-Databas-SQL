@@ -26,7 +26,7 @@ if (isset($_SESSION['registration_success'])) {
         </div>
       <?php endif; ?>
 
-      <form action="login.php" method="POST">
+      <form action="login.php" method="POST" class="auth-form">
         <label for="username">Username:</label>
         <input
         type="text"
@@ -47,8 +47,9 @@ if (isset($_SESSION['registration_success'])) {
 
       </form>
 
-      <p>Don't have an account?
-        <a href="register.php">Register here</a>.
+      <p class="auth-switch">
+        Don't have an account?
+        <a href="register.php" class="auth-link">Register here</a>
       </p>
     </main>
   </body>

@@ -105,6 +105,71 @@ button:hover,
   line-height: 1.5;
 }
 
+
+/* Authentication forms */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.auth-form label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 8px;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-form input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(66, 169, 155, 0.15);
+}
+
+.auth-form button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.auth-switch {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  color: var(--color-text);
+}
+
+.auth-link {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 7px 13px;
+  color: var(--color-primary-hover);
+  border: 1px solid var(--color-primary);
+  border-radius: 7px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.auth-link:hover {
+  background-color: var(--color-primary);
+  color: var(--color-background);
+}
+
+
 @media (max-width: 600px) {
   .container,
   .message-container {

@@ -11,14 +11,17 @@ if (isset($_SESSION['message_success'])) {
     unset($_SESSION['message_success']);
 }
 
-$messages = [];
+require_once __DIR__ . '/db.php';
 
-$filePath = __DIR__ . '/messages.txt';
+$sql = '
+  SELECT users.username, messages.message, messages.created_at
+  FROM messages
+  INNER JOIN users ON messages.user_id = users.id
+  ORDER BY messages.created_at DESC
+';
 
-if (file_exists($filePath)) {
-    $messages = file($filePath,
-    FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-}
+$stmt = $pdo->query($sql);
+$messages = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -40,16 +43,20 @@ if (file_exists($filePath)) {
         </div>
       <?php endif; ?>
 
-      <?php foreach ($messages as $line): ?>
-        <?php
-          $decodedMessage = json_decode($line);
-        ?>
+      <?php foreach ($messages as $message): ?>
+        <div class="message">
+          <h3>
+            <?= htmlspecialchars($message['username'], ENT_QUOTES, 'UTF-8') ?>
+          </h3>
 
-        <?php if (is_string($decodedMessage)): ?>
-          <div class="message">
-            <?= nl2br(htmlspecialchars($decodedMessage, ENT_QUOTES, 'UTF-8')) ?>
-          </div>
-        <?php endif; ?>
+          <p>
+            <?= nl2br(htmlspecialchars($message['message'], ENT_QUOTES, 'UTF-8')) ?>
+          </p>
+
+          <small>
+            <?= htmlspecialchars($message['created_at'], ENT_QUOTES, 'UTF-8') ?>
+          </small>
+        </div>
       <?php endforeach; ?>
 
       <a href="message.php" class="back-button">Post a New Message</a>

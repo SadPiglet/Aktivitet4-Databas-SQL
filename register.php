@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <body>
     <main class="container">
       <h1>Register</h1>
-      <form action="register.php" method="POST">
+      <form action="register.php" method="POST" class="auth-form">
         <label for="username">Username:</label>
         <input type="text" id="username" name="username" required>
 
@@ -70,8 +70,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <button type="submit">Register</button>
       </form>
 
-      <p>Already have an account?
-        <a href="index.php">Login here</a>.
+      <p class="auth-switch">
+        Already have an account?
+        <a href="index.php" class="auth-link">Login here</a>
       </p>
     </main>
   </body>

@@ -28,14 +28,23 @@ if (mb_strlen($message, 'UTF-8') > 5000) {
     exit('Message exceeds maximum length of 5000 characters');
 }
 
-if (file_put_contents(__DIR__ . '/messages.txt',
-json_encode($message, JSON_UNESCAPED_UNICODE) . PHP_EOL,
-FILE_APPEND) === false) {
-    exit('Failed to save message');
+require_once __DIR__ . '/db.php';
+
+$sql = 'INSERT INTO messages (user_id, message) VALUES (:user_id, :message)';
+
+try {
+  $stmt = $pdo->prepare($sql);
+  $stmt->execute([
+      'user_id' => $_SESSION['user_id'],
+      'message' => $message
+  ]);
+
+  $_SESSION['message_success'] = 'Message posted successfully!';
+
+  header('Location: messages.php');
+  exit();
+} catch (PDOException $e) {
+  exit('Database error');
 }
 
-$_SESSION['message_success'] = 'Message posted successfully!';
-
-header('Location: messages.php');
-exit();
 ?>
